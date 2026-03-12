@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+import "google/api/annotations.proto";
+import "google/protobuf/wrappers.proto";
+import "google/protobuf/timestamp.proto";
+
+option csharp_namespace = "PersonServiceGrpc.Grpc";
+
+service PersonServiceGrpc {
+  rpc GetPerson (GetPersonRequest) returns (GetPersonResponse) {
+    option (google.api.http) = {
+      get: "/v1/person/{person_id}"
+    };
+  }
+}
+
+message GetPersonRequest{
+  string id = 1;
+}
+
+message GetPersonResponse{
+  string id = 1;
+  google.protobuf.StringValue name = 2;
+  google.protobuf.StringValue email = 3;
+}
